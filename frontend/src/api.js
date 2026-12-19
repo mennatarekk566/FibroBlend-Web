@@ -19,10 +19,10 @@ async function post(path, body) {
   return data;
 }
 
-export function login(userName, password) {
-  return post("/api/auth/login", { userName, password });
+export function login(email, password) {
+  return post("/api/auth/login", { email, password });
 }
 
-export function register(fullName, userName, password) {
-  return post("/api/auth/register", { fullName, userName, password });
+export function register(fullName, email, password) {
+  return post("/api/auth/register", { fullName, email, password });
 }

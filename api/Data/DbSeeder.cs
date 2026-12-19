@@ -18,10 +18,10 @@ public static class DbSeeder
         Physician nour  = AddDoctor(db, "Nour",  "Hamdy",  "nour.hamdy",  "Hepatology",         6, "Hepatology and patient follow-up.");
 
         // ---- Patients ----
-        Patient asmaa   = AddPatient(db, "Asmaa",   "Shalapy", "asmaa.shalapy",   4, 3, 2002, "Female");
-        Patient mariam  = AddPatient(db, "Mariam",  "Adel",    "mariam.adel",    17, 8, 1998, "Female");
-        Patient youssef = AddPatient(db, "Youssef", "Hany",    "youssef.hany",   22, 1, 1995, "Male");
-        Patient laila   = AddPatient(db, "Laila",   "Ahmed",   "laila.ahmed",     9, 6, 2001, "Female");
+        Patient asmaa   = AddPatient(db, "Asmaa",   "Shalapy", "asmaa.shalapy",   "asmaashalapy@gmail.com", 4, 3, 2002, "Female");
+        Patient mariam  = AddPatient(db, "Mariam",  "Adel",    "mariam.adel",    "mariam.adel@gmail.com", 17, 8, 1998, "Female");
+        Patient youssef = AddPatient(db, "Youssef", "Hany",    "youssef.hany",   "youssef.hany@gmail.com", 22, 1, 1995, "Male");
+        Patient laila   = AddPatient(db, "Laila",   "Ahmed",   "laila.ahmed",    "laila.ahmed@gmail.com", 9, 6, 2001, "Female");
 
         // Every demo patient chose Dr. Omar Nabil as their doctor.
         foreach (Patient patient in new[] { asmaa, mariam, youssef, laila })
@@ -78,6 +78,7 @@ public static class DbSeeder
             FirstName = firstName,
             LastName = lastName,
             UserName = userName,
+            Email = userName + "@gmail.com",
             Password = PasswordHasher.Hash("Doctor@123"),
             Role = "Doctor",
             Phone_Number = "01000000000"
@@ -100,13 +101,14 @@ public static class DbSeeder
 
     // Creates the user and the patient row, and returns the patient.
     private static Patient AddPatient(AppDbContext db, string firstName, string lastName,
-        string userName, int day, int month, int year, string gender)
+        string userName, string email, int day, int month, int year, string gender)
     {
         var user = new User
         {
             FirstName = firstName,
             LastName = lastName,
             UserName = userName,
+            Email = email,
             Password = PasswordHasher.Hash("Patient@123"),
             Role = "Patient",
             Phone_Number = "01000000000"

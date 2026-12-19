@@ -332,6 +332,13 @@ p { margin: 0; }
 .input:disabled { background: #f3f6f8; color: var(--muted); }
 
 .hint { font-size: 12.5px; color: var(--muted-2); margin-top: 6px; }
+
+/* the password rules under the password field */
+.rules { list-style: none; padding: 0; margin: 8px 0 0; }
+.rules li { font-size: 12.5px; color: var(--muted-2); padding-left: 20px; position: relative; line-height: 1.9; }
+.rules li::before { content: "•"; position: absolute; left: 6px; }
+.rules li.ok { color: var(--reviewed-fg); }
+.rules li.ok::before { content: "✓"; left: 4px; }
 .field-error { font-size: 12.5px; color: #c0392b; margin-top: 6px; font-weight: 600; }
 
 .form-error {

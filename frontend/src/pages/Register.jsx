@@ -8,7 +8,7 @@ import { saveUser } from "../auth.js";
 export default function Register() {
   const navigate = useNavigate();
   const [fullName, setFullName] = useState("");
-  const [userName, setUserName] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -19,7 +19,7 @@ export default function Register() {
     setBusy(true);
 
     try {
-      const user = await register(fullName, userName, password);
+      const user = await register(fullName, email, password);
       saveUser(user);
       navigate("/patient/overview");
     } catch (err) {
@@ -65,17 +65,18 @@ export default function Register() {
           </div>
 
           <div className="field">
-            <label htmlFor="userName">Username</label>
+            <label htmlFor="email">Email</label>
             <input
-              id="userName"
-              className={"input" + (error.toLowerCase().includes("username") ? " error" : "")}
-              placeholder="asmaa.shalapy"
-              value={userName}
-              onChange={(e) => setUserName(e.target.value)}
-              autoComplete="username"
+              id="email"
+              className={"input" + (error.toLowerCase().includes("email") ? " error" : "")}
+              type="email"
+              placeholder="yourname@gmail.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
               required
             />
-            {error.toLowerCase().includes("username") && <p className="field-error">{error}</p>}
+            {error.toLowerCase().includes("email") && <p className="field-error">{error}</p>}
           </div>
 
           <div className="field">
@@ -90,10 +91,14 @@ export default function Register() {
               autoComplete="new-password"
               required
             />
-            <p className="hint">At least 6 characters.</p>
+            <ul className="rules">
+              <li className={password.length >= 8 ? "ok" : ""}>At least 8 characters</li>
+              <li className={/[A-Z]/.test(password) ? "ok" : ""}>At least one capital letter</li>
+              <li className={/[^A-Za-z0-9]/.test(password) ? "ok" : ""}>At least one special character (@ # $ !)</li>
+            </ul>
           </div>
 
-          {error && !error.toLowerCase().includes("username") && <div className="form-error">{error}</div>}
+          {error && !error.toLowerCase().includes("email") && <div className="form-error">{error}</div>}
 
           <div className="mt-22">
             <button className="btn btn-block" type="submit" disabled={busy}>

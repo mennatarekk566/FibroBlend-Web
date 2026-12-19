@@ -2,22 +2,27 @@
 
 The FibroBlend website: the 17 screens from the design, with a real login against a SQL Server database.
 
-Live site: **http://fibroblend.runasp.net/**
+Live site: **https://fibroblend.runasp.net/**
 
 ## What is real and what is demo
 
 | Part | State |
 | --- | --- |
 | Login and create account | Real. They read and write the `User` and `Patient` tables. |
+| Login identifier | The email address. Only `@gmail.com` addresses are accepted. |
 | Passwords | Stored as PBKDF2 hashes, never as plain text. |
 | Roles | `Patient` or `Doctor` in `User.Role`. After login the app opens that side. |
 | Every other screen | Demo data in `frontend/src/demoData.js`. |
 | AI stage and confidence | Placeholder values. There is no model behind them yet. |
 
+Registration rules for the password: at least 8 characters, at least one capital letter and at
+least one special character. The register screen shows the three rules under the field.
+
 Demo accounts:
 
-- Patient: `asmaa.shalapy` / `Patient@123`
-- Doctor: `omar.nabil` / `Doctor@123`
+- Patient: `asmaashalapy@gmail.com` / `Patient@123`
+- Doctor: `omar.nabil@gmail.com` / `Doctor@123`
+- Other doctors: `salma.adel@gmail.com`, `karim.fouad@gmail.com`, `nour.hamdy@gmail.com`, same password
 
 ## Folders
 

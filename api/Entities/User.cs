@@ -12,6 +12,9 @@ public class User
     // The name used to log in. It must be unique.
     public string UserName { get; set; } = "";
 
+    // The email used to log in. It must be unique and end with @gmail.com.
+    public string Email { get; set; } = "";
+
     // Never the real password: only its PBKDF2 hash (see Services/PasswordHasher.cs).
     public string Password { get; set; } = "";
 

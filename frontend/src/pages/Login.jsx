@@ -7,7 +7,7 @@ import { saveUser } from "../auth.js";
 // the role, and that decides which home page opens.
 export default function Login() {
   const navigate = useNavigate();
-  const [userName, setUserName] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -18,7 +18,7 @@ export default function Login() {
     setBusy(true);
 
     try {
-      const user = await login(userName, password);
+      const user = await login(email, password);
       saveUser(user);
       navigate(user.role === "Doctor" ? "/doctor/patients" : "/patient/overview");
     } catch (err) {
@@ -55,14 +55,15 @@ export default function Login() {
           <p className="sub">Patients and doctors use the same login page.</p>
 
           <div className="field">
-            <label htmlFor="userName">Username</label>
+            <label htmlFor="email">Email</label>
             <input
-              id="userName"
+              id="email"
               className="input"
-              placeholder="Enter your username"
-              value={userName}
-              onChange={(e) => setUserName(e.target.value)}
-              autoComplete="username"
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
               required
             />
           </div>
