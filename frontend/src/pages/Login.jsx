@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { login } from "../api.js";
 import { saveUser } from "../auth.js";
 
@@ -89,10 +89,6 @@ export default function Login() {
               {busy ? "Logging in..." : "Log in"}
             </button>
           </div>
-
-          <p className="auth-foot">
-            New patient? <Link to="/register">Create an account</Link>
-          </p>
 
           <div className="notice notice-info mt-16">
             After login, you are taken to the Patient or Doctor home page, depending on your role.

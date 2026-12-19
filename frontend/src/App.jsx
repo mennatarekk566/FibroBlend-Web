@@ -1,7 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/Login.jsx";
-import Register from "./pages/Register.jsx";
 import PatientOverview from "./pages/PatientOverview.jsx";
 import NewAnalysis from "./pages/NewAnalysis.jsx";
 import Result from "./pages/Result.jsx";
@@ -22,7 +21,6 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
 
       <Route path="/patient/overview" element={<PatientOverview />} />
       <Route path="/patient/new-analysis" element={<NewAnalysis />} />

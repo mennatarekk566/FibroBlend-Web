@@ -8,15 +8,16 @@ Live site: **https://fibroblend.runasp.net/**
 
 | Part | State |
 | --- | --- |
-| Login and create account | Real. They read and write the `User` and `Patient` tables. |
+| Login | Real. It reads the `User` table. |
 | Login identifier | The email address. Only `@gmail.com` addresses are accepted. |
 | Passwords | Stored as PBKDF2 hashes, never as plain text. |
 | Roles | `Patient` or `Doctor` in `User.Role`. After login the app opens that side. |
 | Every other screen | Demo data in `frontend/src/demoData.js`. |
+| Create account | Not available. Accounts come from the seed data only. |
 | AI stage and confidence | Placeholder values. There is no model behind them yet. |
 
-Registration rules for the password: at least 8 characters, at least one capital letter and at
-least one special character. The register screen shows the three rules under the field.
+There is no create-account screen: the accounts below come from the demo data
+(`api/Data/DbSeeder.cs`). Add a new person there and restart the app to give someone access.
 
 Demo accounts:
 
@@ -36,7 +37,7 @@ Inside `api/`:
 - `Entities/` one file per table from the ERD
 - `Data/AppDbContext.cs` the tables and their relationships
 - `Data/DbSeeder.cs` the demo data added on first start
-- `Endpoints/AuthEndpoints.cs` the two API calls: register and login
+- `Endpoints/AuthEndpoints.cs` the API call: login
 - `Services/PasswordHasher.cs` turns a password into a hash and checks it
 - `Migrations/` the EF Core migration that creates the database
 
@@ -48,7 +49,7 @@ Inside `frontend/src/`:
 - `components/ui.jsx` the small shared pieces (stage chip, status badge, bar, tables)
 - `styles.css` every colour and font in one place
 - `demoData.js` the demo data
-- `api.js` the two calls to the API
+- `api.js` the call to the API
 
 ## Database
 
