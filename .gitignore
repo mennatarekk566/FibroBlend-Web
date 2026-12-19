@@ -1,0 +1,15 @@
+# build output
+bin/
+obj/
+dist/
+node_modules/
+.vs/
+
+# local settings that hold the database password
+appsettings.Production.json
+api/appsettings.Development.json
+
+# the deployment folder
+publish/
+*.zip
+*.bundle
