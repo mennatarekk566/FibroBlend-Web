@@ -86,7 +86,11 @@ p { margin: 0; }
   justify-content: center;
 }
 
-.auth-hero img { width: 78%; max-width: 430px; }
+/* the picture on the left: liver + teal ring + circle + plus marks.
+   Everything is sized as a share of one box, so it scales cleanly at any width. */
+.hero-art { position: relative; width: 100%; max-width: 560px; aspect-ratio: 600 / 380; }
+.hero-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.auth-hero .hero-liver { position: absolute; left: 28.3%; top: 29%; width: 40.5%; height: auto; }
 
 .auth-title {
   font-size: 34px;
