@@ -543,3 +543,39 @@ p { margin: 0; }
   .auth-left, .auth-right { width: 100%; }
   .sidebar { display: none; }
 }
+
+/* ---------------- onboarding (after login) ---------------- */
+
+.onboard { min-height: 100vh; background: linear-gradient(160deg, #f6fafc 0%, #e9f1f7 100%); padding: 44px 24px 60px; }
+.onboard-inner { max-width: 760px; margin: 0 auto; }
+
+.onboard-brand { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 800; color: var(--text); letter-spacing: -0.2px; }
+.onboard-brand b { color: #35b3ad; font-weight: 800; }
+
+.onboard-title { font-size: 32px; font-weight: 800; margin-top: 26px; }
+.onboard-sub { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+.step-dot.big { width: 30px; height: 30px; font-size: 13px; }
+.step-dot.now { background: var(--teal); color: #fff; }
+.step-dot.tick { background: #eaf6ee; color: #2f7d3f; border: 1px solid #cfe9d6; font-size: 14px; }
+
+.how-item { display: flex; gap: 14px; align-items: flex-start; margin-top: 18px; }
+.how-num {
+  width: 34px; height: 34px; border-radius: 50%; flex: 0 0 34px;
+  background: var(--teal-soft); color: var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px;
+}
+.how-title { font-weight: 700; font-size: 15px; }
+
+.onboard-actions { display: flex; align-items: center; gap: 10px; margin-top: 24px; }
+
+.doctor-pick {
+  display: flex; align-items: center; gap: 12px;
+  border: 1px solid var(--line-2); border-radius: 14px;
+  padding: 16px; cursor: pointer; background: #fff;
+}
+.doctor-pick:hover { border-color: #c6dbe6; }
+.doctor-pick.selected { border: 2px solid var(--teal); background: #f4fbfa; }
+.doctor-name { font-weight: 700; font-size: 15px; }
+.doctor-selected { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--teal); }

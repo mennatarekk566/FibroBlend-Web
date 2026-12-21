@@ -20,7 +20,7 @@ export default function Login() {
     try {
       const user = await login(email, password);
       saveUser(user);
-      navigate(user.role === "Doctor" ? "/doctor/patients" : "/patient/overview");
+      navigate(user.role === "Doctor" ? "/doctor/patients" : "/onboarding");
     } catch (err) {
       setError(err.message);
     } finally {
