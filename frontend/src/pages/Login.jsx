@@ -60,7 +60,7 @@ export default function Login() {
               ))}
             </svg>
 
-            <img className="hero-liver" src="/liver-hero.png" alt="" />
+            <img className="hero-liver" src="/liver-hero-v2.png" alt="" />
           </div>
         </div>
         <h1 className="auth-title">
