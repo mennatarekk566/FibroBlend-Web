@@ -18,7 +18,6 @@ export default function History() {
         right={
           <div className="row-gap" style={{ marginTop: 8 }}>
             <Link className="btn btn-ghost" to="/patient/compare">Compare results</Link>
-            <Link className="btn" to="/patient/compare">View trend charts</Link>
           </div>
         }
       />
@@ -66,8 +65,8 @@ export default function History() {
 
       <div className="notice notice-info mt-16">
         <Icon name="info" />
-        Compare results and trend charts are available once you have at least two analyzed examinations. With only one
-        examination, the system shows a message instead.
+        Compare results are available once you have at least two analyzed examinations. With only one examination, the
+        system shows a message instead.
       </div>
 
       <Disclaimer />
