@@ -588,6 +588,6 @@ p { margin: 0; }
   padding: 16px; cursor: pointer; background: #fff;
 }
 .doctor-pick:hover { border-color: #c6dbe6; }
-.doctor-pick.selected { border: 2px solid var(--teal); background: #f4fbfa; }
+.doctor-pick.selected { border: 2px solid var(--btn); background: #f2f6fa; }
 .doctor-name { font-weight: 700; font-size: 15px; }
-.doctor-selected { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--teal); }
+.doctor-selected { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--btn); }

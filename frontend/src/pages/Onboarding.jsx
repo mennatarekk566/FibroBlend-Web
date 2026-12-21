@@ -11,7 +11,7 @@ export default function Onboarding() {
   const user = getUser();
 
   const [step, setStep] = useState(1);
-  const [doctor, setDoctor] = useState("Dr. Omar Nabil");
+  const [doctor, setDoctor] = useState("");
 
   const firstName = (user?.fullName || "Asmaa").split(" ")[0];
 
@@ -111,8 +111,8 @@ export default function Onboarding() {
             <div className="onboard-actions">
               <button className="btn btn-ghost" onClick={() => setStep(1)}>Back</button>
               <div className="row-gap right">
-                <button className="btn btn-ghost" onClick={() => { setDoctor(""); setStep(3); }}>Choose later</button>
-                <button className="btn" onClick={() => setStep(3)}>Next</button>
+                {/* Next only works once a doctor is picked, so step 3 always has a real doctor */}
+                <button className="btn" disabled={!doctor} onClick={() => setStep(3)}>Next</button>
               </div>
             </div>
           </div>
@@ -122,9 +122,7 @@ export default function Onboarding() {
           <div className="card">
             <h2>You're all set</h2>
             <p className="card-sub">
-              {doctor
-                ? "Your doctor: " + doctor + ". Start with your most recent blood test and ultrasound image."
-                : "You can choose your doctor later. Start with your most recent blood test and ultrasound image."}
+              Your doctor: {doctor}. Start with your most recent blood test and ultrasound image.
             </p>
 
             <div className="grid grid-2 mt-16">
