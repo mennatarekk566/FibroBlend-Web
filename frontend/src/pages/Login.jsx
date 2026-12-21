@@ -33,7 +33,7 @@ export default function Login() {
       <div className="auth-left">
         <img className="auth-logo" src="/logo.png" alt="FibroBlend" />
         <div className="auth-hero">
-          <img src="/liver.png" alt="" />
+          <img className="auth-liver" src="/liver-hero.svg" alt="" />
         </div>
         <h1 className="auth-title">
           Liver fibrosis staging
