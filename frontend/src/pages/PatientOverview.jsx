@@ -23,14 +23,14 @@ export default function PatientOverview() {
           <Icon name="arrow" className="mini-arrow" />
         </Link>
 
-        <Link className="mini-card" to="/patient/my-doctor">
+        {/* The My Doctor page was removed, so this card only shows the doctor now */}
+        <div className="mini-card">
           <span className="mini-icon"><Icon name="user" /></span>
           <span>
             <span className="mini-label">My doctor</span>
             <span className="mini-value">{demoPatient.doctor}</span>
           </span>
-          <Icon name="arrow" className="mini-arrow" />
-        </Link>
+        </div>
 
         <Link className="mini-card" to="/patient/history">
           <span className="mini-icon"><Icon name="calendar" /></span>

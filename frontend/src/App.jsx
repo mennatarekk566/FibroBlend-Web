@@ -8,7 +8,6 @@ import Result from "./pages/Result.jsx";
 import Report from "./pages/Report.jsx";
 import History from "./pages/History.jsx";
 import Compare from "./pages/Compare.jsx";
-import MyDoctor from "./pages/MyDoctor.jsx";
 import Chat from "./pages/Chat.jsx";
 import DoctorPatients from "./pages/DoctorPatients.jsx";
 import DoctorMessages from "./pages/DoctorMessages.jsx";
@@ -30,7 +29,8 @@ export default function App() {
       <Route path="/patient/report" element={<Report />} />
       <Route path="/patient/history" element={<History />} />
       <Route path="/patient/compare" element={<Compare />} />
-      <Route path="/patient/my-doctor" element={<MyDoctor />} />
+      {/* My Doctor was removed; old links go to the overview instead */}
+      <Route path="/patient/my-doctor" element={<Navigate to="/patient/overview" replace />} />
       <Route path="/patient/chat" element={<Chat />} />
 
       <Route path="/doctor/patients" element={<DoctorPatients />} />

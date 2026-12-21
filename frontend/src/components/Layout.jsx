@@ -6,7 +6,6 @@ const patientLinks = [
   { to: "/patient/overview", label: "Overview", icon: "home" },
   { to: "/patient/new-analysis", label: "New Analysis", icon: "upload" },
   { to: "/patient/history", label: "Health History", icon: "heart" },
-  { to: "/patient/my-doctor", label: "My Doctor", icon: "user" },
   { to: "/patient/chat", label: "Chat", icon: "chat" },
 ];
 

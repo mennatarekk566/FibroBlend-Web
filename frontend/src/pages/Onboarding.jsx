@@ -124,7 +124,7 @@ export default function Onboarding() {
             <p className="card-sub">
               {doctor
                 ? "Your doctor: " + doctor + ". Start with your most recent blood test and ultrasound image."
-                : "You can choose your doctor later from My Doctor. Start with your most recent blood test and ultrasound image."}
+                : "You can choose your doctor later. Start with your most recent blood test and ultrasound image."}
             </p>
 
             <div className="grid grid-2 mt-16">
