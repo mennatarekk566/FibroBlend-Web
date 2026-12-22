@@ -23,6 +23,6 @@ export function login(email, password) {
   return post("/api/auth/login", { email, password });
 }
 
-export function register(fullName, email, password) {
-  return post("/api/auth/register", { fullName, email, password });
+export function register(fullName, email, phone, password) {
+  return post("/api/auth/register", { fullName, email, phone, password });
 }

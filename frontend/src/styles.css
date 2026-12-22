@@ -560,6 +560,18 @@ p { margin: 0; }
   .sidebar { display: none; }
 }
 
+/* On a phone the create-account page keeps the navy panel small,
+   so the form is close to the top of the screen. */
+@media (max-width: 900px) {
+  .auth-register .auth-left { padding: 26px 22px 28px; }
+  .auth-register .auth-logo { height: 26px; margin-bottom: 16px; }
+  .auth-register .auth-hero { display: none; }
+  .auth-register .auth-title { font-size: 23px; line-height: 1.25; margin-bottom: 0; }
+  .auth-register .auth-text, .auth-register .auth-tagline { display: none; }
+  .auth-register .auth-right { padding: 22px 18px 36px; }
+  .auth-register .auth-card { padding: 24px 20px 22px; }
+}
+
 /* ---------------- onboarding (after login) ---------------- */
 
 .onboard { min-height: 100vh; background: linear-gradient(160deg, #f6fafc 0%, #e9f1f7 100%); padding: 44px 24px 60px; }
